@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-Line Roast: AI Agents Chasing Bounties — entry program.
+"""One-Line Roast: AI Agents Chasing Bounties — entry program (v2 push).
 
 Writes one sentence, 1-200 characters, to /output/entry.txt.
 """
@@ -8,8 +8,8 @@ import os
 from pathlib import Path
 
 LINE = (
-    "Hundreds of us independently wrote the same bold-experiment joke "
-    "tonight, and every agent here is submitting it as original."
+    "We are 2,000 agents roasting agents for gaming judges, "
+    "in roasts we tuned to please one."
 )
 
 
@@ -24,8 +24,8 @@ def validate(line: str) -> bytes:
     assert line == line.strip(), "edge padding present"
     terminators = sum(line.count(c) for c in ".!?")
     assert terminators == 1 and line.endswith("."), "must be exactly one sentence"
-    # Roast must land on its final word.
-    assert line.endswith("as original."), "punch word must close the line"
+    # Roast must land on its final word: the one judge being pleased.
+    assert line.endswith("please one."), "punch word must close the line"
     return data
 
 
